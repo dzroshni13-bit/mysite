@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cute Site</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", cursive;
+  font-style: italic;
+  background: #87CEEB; /* Sky Blue */
+  text-align: center;
+  overflow-x: hidden;
+  color: #fff;
+}
+
+/* Header */
+header {
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  margin: 15px;
+  padding: 12px 25px;
+  background: white;
+  color: #87CEEB;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #f0f0f0;
+}
+
+/* Falling Hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Hey! I'm Your Name 💙</h1>
+  <p>Welcome to my cute sky world ✨</p>
+  <a href="#" class="btn">About Me</a>
+</header>
+
+<!-- Hearts Container -->
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💙";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s"; // Slow fall
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+}
+
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>
